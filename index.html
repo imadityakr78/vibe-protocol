@@ -1,0 +1,309 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Quick Question...</title>
+    <meta property="og:title" content="Security Checkpoint">
+<meta property="og:description" content="Identity verification required to proceed.">
+<meta property="theme-color" content="#fbc2eb">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;500;700&display=swap');
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            padding: 0;
+            font-family: 'Poppins', sans-serif;
+            /* Animated Gradient Background */
+            background: linear-gradient(-45deg, #ff9a9e, #fecfef, #a1c4fd, #c2e9fb);
+            background-size: 400% 400%;
+            animation: gradientBG 15s ease infinite;
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            color: #2b2b2b;
+            overflow: hidden;
+        }
+
+        @keyframes gradientBG {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        /* Glassmorphism Container */
+        .container {
+            background: rgba(255, 255, 255, 0.25);
+            backdrop-filter: blur(15px);
+            -webkit-backdrop-filter: blur(15px);
+            border: 1px solid rgba(255, 255, 255, 0.5);
+            padding: 50px 40px;
+            border-radius: 24px;
+            box-shadow: 0 8px 32px 0 rgba(31, 38, 135, 0.15);
+            max-width: 420px;
+            width: 90%;
+            transition: all 0.5s ease-in-out;
+        }
+
+        /* Smooth Screen Transitions */
+        .fade-in {
+            animation: fadeInSlideUp 0.6s ease-out forwards;
+        }
+
+        @keyframes fadeInSlideUp {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        h1 {
+            font-size: 26px;
+            font-weight: 700;
+            margin-bottom: 25px;
+            color: #333;
+            letter-spacing: -0.5px;
+        }
+
+        p.subtitle {
+            font-size: 16px;
+            color: #555;
+            margin-bottom: 30px;
+            font-weight: 300;
+        }
+
+        input {
+            width: 100%;
+            padding: 15px;
+            margin-bottom: 25px;
+            border: none;
+            border-radius: 12px;
+            font-size: 16px;
+            font-family: 'Poppins', sans-serif;
+            background: rgba(255, 255, 255, 0.7);
+            box-shadow: inset 0 2px 4px rgba(0,0,0,0.05);
+            outline: none;
+            transition: all 0.3s ease;
+        }
+
+        input:focus {
+            background: rgba(255, 255, 255, 1);
+            box-shadow: 0 0 0 3px rgba(161, 196, 253, 0.5);
+        }
+
+        button {
+            background: rgba(255, 255, 255, 0.6);
+            border: 1px solid rgba(255, 255, 255, 0.8);
+            color: #444;
+            padding: 14px 28px;
+            margin: 8px;
+            border-radius: 12px;
+            font-size: 16px;
+            cursor: pointer;
+            font-weight: 500;
+            font-family: 'Poppins', sans-serif;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+        }
+
+        button:hover {
+            background: #fff;
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px rgba(0,0,0,0.1);
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, #a1c4fd 0%, #c2e9fb 100%);
+            color: #1a4a7b;
+            border: none;
+            width: 100%;
+            font-weight: 700;
+        }
+
+        .btn-primary:hover {
+            background: linear-gradient(135deg, #8cb5f5 0%, #a8dcf2 100%);
+        }
+
+        .btn-angel {
+            background: linear-gradient(135deg, #ff9a9e 0%, #fecfef 100%);
+            color: #8a3a40;
+            border: none;
+            width: 100%;
+            margin: 15px 0 0 0;
+            font-weight: 700;
+            font-size: 18px;
+        }
+
+        .btn-angel:hover {
+            background: linear-gradient(135deg, #fc868a 0%, #f7bce4 100%);
+        }
+
+        .hidden {
+            display: none;
+        }
+
+        /* Error Message & Shake Animation */
+        #error-message {
+            color: #e74c3c;
+            margin-top: 15px;
+            font-size: 14px;
+            font-weight: 500;
+            min-height: 20px;
+            opacity: 0;
+            transition: opacity 0.3s;
+        }
+
+        .shake {
+            animation: shake 0.4s cubic-bezier(.36,.07,.19,.97) both;
+        }
+
+        @keyframes shake {
+            10%, 90% { transform: translate3d(-1px, 0, 0); }
+            20%, 80% { transform: translate3d(2px, 0, 0); }
+            30%, 50%, 70% { transform: translate3d(-4px, 0, 0); }
+            40%, 60% { transform: translate3d(4px, 0, 0); }
+        }
+
+        /* Sparkle Element */
+        .sparkle {
+            font-size: 40px;
+            margin-bottom: 10px;
+            animation: float 3s ease-in-out infinite;
+        }
+
+        @keyframes float {
+            0% { transform: translateY(0px); }
+            50% { transform: translateY(-10px); }
+            100% { transform: translateY(0px); }
+        }
+    </style>
+</head>
+<body>
+
+    <div id="screen-1" class="container fade-in">
+        <h1>Hello there! ✨</h1>
+        <p class="subtitle">Just a quick security check. What is your name?</p>
+        <input type="text" id="crushName" placeholder="Enter your name..." autocomplete="off">
+        <button class="btn-primary" onclick="goToScreen2()">Continue</button>
+    </div>
+
+    <div id="screen-2" class="container hidden">
+        <h1>Identify Yourself</h1>
+        <p class="subtitle">Please select the option that best describes you:</p>
+        
+        <div style="display: flex; justify-content: center; gap: 10px;">
+            <button id="btn-male" onclick="wrongOption('btn-male')">Male</button>
+            <button id="btn-female" onclick="wrongOption('btn-female')">Female</button>
+        </div>
+        
+        <button class="btn-angel" onclick="rightOption()">Angel</button>
+        
+        <p id="error-message">System Error: Invalid selection.</p>
+    </div>
+
+    <div id="screen-3" class="container hidden">
+        <div class="sparkle">✨</div>
+        <h1 id="final-message"></h1>
+        <p class="subtitle">Identity verified. As a reward for proving your official angel status, you've unlocked a prize:</p>
+        
+        <div style="background: rgba(255,255,255,0.4); padding: 15px; border-radius: 12px; margin-bottom: 20px; box-shadow: inset 0 2px 4px rgba(255,255,255,0.5);">
+            <p style="margin: 0; font-weight: 700; color: #1a4a7b; font-size: 18px;">Unlimited Icereams🍨 </p>
+            <p style="margin: 5px 0 0 0; font-size: 14px; color: #444;">(Or whatever else you want. My treat!)</p>
+        </div>
+        
+        <p style="font-weight: 500; color: #333; margin-bottom: 15px;">Do we have a deal?</p>
+        
+        <button class="btn-primary" onclick="sendWhatsApp('golgappe')">Deal! Let's get Icereams🍨 😋</button>
+        <button class="btn-angel" style="margin-top: 10px;" onclick="sendWhatsApp('other')">I want something else! 🍕</button>
+    </div>
+
+    <script>
+        let userName = "";
+
+        function goToScreen2() {
+            const rawInput = document.getElementById('crushName').value.trim();
+            const lowerInput = rawInput.toLowerCase(); 
+            const nameInput = document.getElementById('crushName');
+
+            if (rawInput === "") {
+                nameInput.classList.add('shake');
+                setTimeout(() => nameInput.classList.remove('shake'), 400);
+                return;
+            }
+            
+            // Check if the input contains "sam" or "samridhi"
+            if (lowerInput.includes("sam") || lowerInput.includes("samridhi")) {
+                userName = rawInput.charAt(0).toUpperCase() + rawInput.slice(1);
+                switchScreens('screen-1', 'screen-2');
+            } else {
+                // Caught her trying to use a fake name! 
+                alert("Security Alert! 🚨 Identity verification failed. Write your real name sam😉😏😏");
+                
+                // Shake the input box and clear it
+                nameInput.classList.add('shake');
+                setTimeout(() => nameInput.classList.remove('shake'), 400);
+                nameInput.value = ""; 
+            }
+        }
+
+        function wrongOption(buttonId) {
+            const errorMsg = document.getElementById('error-message');
+            const btn = document.getElementById(buttonId);
+            
+            // Shake the button
+            btn.classList.add('shake');
+            setTimeout(() => btn.classList.remove('shake'), 400);
+
+            // Show the funny error message
+            errorMsg.innerText = "Error: Please select the option that matches your actual vibe.";
+            errorMsg.style.opacity = 1;
+        }
+
+        function rightOption() {
+            switchScreens('screen-2', 'screen-3');
+            
+            // If she types her actual name, it puts it here. 
+            // We use a slight Easter Egg to make the message sound super custom.
+            document.getElementById('final-message').innerText = `I knew it, ${userName}!`;
+        }
+
+        function switchScreens(hideId, showId) {
+            document.getElementById(hideId).classList.add('hidden');
+            document.getElementById(hideId).classList.remove('fade-in');
+            
+            const showScreen = document.getElementById(showId);
+            showScreen.classList.remove('hidden');
+            // Re-trigger animation
+            void showScreen.offsetWidth; 
+            showScreen.classList.add('fade-in');
+        }
+        function sendWhatsApp(choice) {
+            // Put your actual phone number here with the country code (e.g., 91 for India)
+            // Format: no plus sign, no spaces. Example: "919876543210"
+            const phoneNumber = "917857825881"; 
+            
+            let message = "";
+            
+            if (choice === 'golgappe') {
+                message = `Hey! The system confirmed I'm an angel ✨💫 and I'm ready for my icecream 🍨 treat!`;
+            } else {
+                message = `Hey! The system confirmed I'm an angel ✨💫 but I want to eat something else. Treat is still on you though!`;
+            }
+            
+            // This creates the WhatsApp link and opens it
+            const whatsappUrl = `https://wa.me/${phoneNumber}?text=${encodeURIComponent(message)}`;
+            window.open(whatsappUrl, '_blank');
+        }
+    </script>
+</body>
+</html>
